@@ -18,6 +18,8 @@ img,video{max-width:100%}
 :focus-visible{outline:2px solid var(--focus,currentColor);outline-offset:3px}
 ::selection{background:var(--accent);color:var(--accent-ink)}
 .mark{display:block;height:auto}
+.skip{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:max(12px,env(safe-area-inset-top,0px));z-index:100;padding:12px 18px;background:var(--fg);color:var(--bg);font-size:14px;font-weight:700;transform:translateY(calc(-100% - 24px))}
+.skip:focus-visible{transform:none;outline-color:var(--accent)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:var(--wrap,1340px);margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 
@@ -26,6 +28,9 @@ img,video{max-width:100%}
 .stage>.bar,.stage>.hero{position:relative;z-index:1}
 .section{scroll-margin-top:64px;padding-block:clamp(56px,8vw,96px) 0}
 .nav{display:flex;gap:20px}
+/* Nav links and handles are small type; padding grows the tap area to 44px without moving the layout. */
+.navl{display:inline-block;padding-block:13px;margin-block:-13px}
+.handle{display:inline-block;padding-block:12px;margin-block:-12px}
 
 /* Optional pieces: hidden until a design turns them on */
 .contours{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -34,7 +39,18 @@ img,video{max-width:100%}
 /* Cards share one frame so every barber reads the same. */
 .pic,[data-rail],.barber,.reel{position:relative} /* keeps .sr-only text inside the swipe rails */
 .poster,.medal img{display:block}
-.reel-video{display:block;width:100%;aspect-ratio:952/1190;object-fit:cover;background:#fff;cursor:pointer}
+/* The clips and posters were exported with a white mat and caption; the frame crops back to the photograph. */
+.reel-frame{position:relative;overflow:hidden;aspect-ratio:952/1190;background:rgb(var(--video-ink))}
+.reel-video{display:block;width:100%;height:100%;object-fit:cover;background:rgb(var(--video-ink));cursor:pointer;transform:scale(1.27)}
+.reel-toggle,.map-load{appearance:none;font:inherit;color:inherit;cursor:pointer}
+.reel-toggle{position:absolute;right:12px;bottom:12px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(243,246,244,.5);background:rgba(var(--video-ink),.45);color:var(--on-video);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s,background .2s}
+.reel-toggle:hover{border-color:var(--on-video);background:rgba(var(--video-ink),.7)}
+.reel-toggle:focus-visible{outline-color:var(--on-video)}
+.reel-toggle svg{width:16px;height:16px;fill:currentColor}
+.reel-toggle .i-play,.reel-frame.is-paused .reel-toggle .i-pause{display:none}
+.reel-frame.is-paused .reel-toggle .i-play{display:block}
+/* Booking leaves for Fresha: say so on the button, not only to screen readers. */
+.book-via{display:inline-flex;align-items:center;gap:6px;font-size:.85em;opacity:.72;white-space:nowrap}
 
 /* Rail counter: shown by a design when its list becomes a swipe carousel */
 .rail-meta{align-items:center;gap:14px;margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.1em;font-variant-numeric:tabular-nums}
@@ -44,13 +60,38 @@ img,video{max-width:100%}
 /* Map */
 .map{position:relative;overflow:hidden}
 .map iframe{display:block;width:100%;height:100%;min-height:260px;border:0}
+.map-load{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;min-height:260px;border:0;background:color-mix(in srgb,var(--fg) 5%,var(--bg));transition:background .25s}
+.map-load:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.map-load .mark{width:44px;transition:transform .4s var(--ease)}
+.map-load:hover .mark{transform:translateY(-3px)}
+.map-load-label{font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.map-load-note{font-size:13px;color:var(--muted)}
 
 /* Slim bar that appears once the hero has gone */
 .minibar{position:fixed;inset:0 0 auto;z-index:60;color:var(--fg);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.3) blur(16px);backdrop-filter:saturate(1.3) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--fg) 12%,transparent);padding-top:env(safe-area-inset-top,0px);transform:translateY(-102%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .past-hero .minibar{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
 .minibar-inner{display:flex;justify-content:space-between;align-items:center;height:58px}
 .minibar .brand{display:flex}
+.mini-book{min-height:44px}
 .mini-book{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+
+/* Footer */
+.foot-inner{flex-wrap:wrap;align-items:center}
+.foot .foot-brand{display:inline-flex;align-items:center;gap:10px}
+.foot-brand .mark{width:20px}
+.foot-links{display:inline-flex;gap:20px}
+.foot a{display:inline-block;padding-block:12px;margin-block:-12px;transition:color .2s}
+.foot a:hover{color:var(--accent)}
+
+/* Phones: once the hero has gone, the Book bar docks at the bottom, under the thumb. (Top when the review switcher is on.) */
+@media (max-width:640px){
+  html:not(.has-switcher) .minibar{inset:auto 0 0;padding-top:0;padding-bottom:env(safe-area-inset-bottom,0px);border-bottom:0;border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent);transform:translateY(102%)}
+  html:not(.has-switcher).past-hero .minibar{transform:none}
+  html:not(.has-switcher) .foot{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  .mini-book{min-height:44px;padding:0 20px}
+  .book-via{font-size:0;gap:0}
+  .book-via .arr{font-size:14px}
+}
 
 /* Framed inside preview.html: no scrollbar eating the phone width */
 .is-embed{scrollbar-width:none}

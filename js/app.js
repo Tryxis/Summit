@@ -13,10 +13,14 @@
   var ready = false, current = null, currentPalette = null, currentHero = null, switcher = null;
   var themeGroup = null, paletteGroup = null, heroGroup = null;
   if (params.get('embed')) root.classList.add('is-embed'); /* framed in preview.html */
+  /* The style switcher is a client-review tool, off for visitors. Add ?switcher=on to the URL to bring it back.
+     While it is off, remembered choices and the [ ] keys are ignored, so every visitor sees the default design;
+     a ?style= / ?palette= / ?hero= link still works for sharing a specific option. */
+  var SWITCHER = params.get('switcher') === 'on';
 
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; }
   function find(id) { return byId(THEMES, id); }
-  function store(key, v) { try { if (v === undefined) return localStorage.getItem(key); localStorage.setItem(key, v); } catch (e) {} }
+  function store(key, v) { if (!SWITCHER) return null; try { if (v === undefined) return localStorage.getItem(key); localStorage.setItem(key, v); } catch (e) {} }
   function paletteKey(t) { return KEY + '-palette-' + t.id; }
   function findPalette(t, id) { return byId(t.palettes || [], id); }
   function paletteFor(t, requested) {
@@ -195,7 +199,8 @@
   var Hero = (function () {
     var section, media, video, toggle, geo, cv;
     var visible = true, userPaused = false, userPlay = false, loaded = false, animRaf = 0;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var conn = navigator.connection || {};
+    var saveData = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
 
     function hid() { return currentHero ? currentHero.id : ''; }
     function autoplayAllowed() { return userPlay || !(reduce.matches || saveData); }
@@ -203,7 +208,9 @@
     function load() {
       if (loaded) return;
       loaded = true;
-      video.src = (innerWidth >= 900 && !saveData) ? 'assets/web/hero-1080.mp4' : 'assets/web/hero-720.mp4';
+      /* 1080p (6.2MB) only where it shows: wide screens on a fast connection. Everyone else gets 720p (3.2MB). */
+      var fast = !conn.effectiveType || conn.effectiveType === '4g';
+      video.src = (innerWidth >= 1280 && fast) ? 'assets/web/hero-1080.mp4' : 'assets/web/hero-720.mp4';
     }
     function sync() {
       if (!video) return;
@@ -313,13 +320,25 @@
     });
   }
 
-  /* ---- clips: load and play only while on screen; tap to pause ---- */
+  /* ---- clips: load and play only while on screen; a visible button (or a tap on the clip) pauses ---- */
   function reels() {
     var vids = document.querySelectorAll('.reel-video');
     if (!vids.length) return;
-    function play(v) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function label(v) {
+      var frame = v.closest('.reel-frame'), btn = frame && frame.querySelector('.reel-toggle');
+      var paused = v.paused;
+      if (frame) frame.classList.toggle('is-paused', paused);
+      if (btn) btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' clip: ' + (v.getAttribute('aria-label') || ''));
+    }
+    function play(v) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () { label(v); }); }
+    function toggle(v) { v.dataset.user = v.paused ? 'play' : 'pause'; v.paused ? play(v) : v.pause(); }
     vids.forEach(function (v) {
-      v.addEventListener('click', function () { v.dataset.user = v.paused ? 'play' : 'pause'; v.paused ? play(v) : v.pause(); });
+      v.addEventListener('click', function () { toggle(v); });
+      v.addEventListener('play', function () { label(v); });
+      v.addEventListener('pause', function () { label(v); });
+      var btn = v.closest('.reel-frame') && v.closest('.reel-frame').querySelector('.reel-toggle');
+      if (btn) btn.addEventListener('click', function () { toggle(v); });
+      label(v);
     });
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) {
@@ -332,9 +351,34 @@
     vids.forEach(function (v) { io.observe(v); });
   }
 
+  /* ---- touch screens have no hover: light a barber card (colour portrait in Alpine) while it sits mid-screen ---- */
+  function lightCards() {
+    if (!matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-lit', e.isIntersecting); });
+    }, { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll('.barber').forEach(function (b) { io.observe(b); });
+  }
+
+  /* ---- map: Google Maps (and its cookies) only loads when the visitor asks for it ---- */
+  function mapOnClick() {
+    document.querySelectorAll('[data-map-load]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('.map'), f = document.createElement('iframe');
+        f.title = btn.dataset.mapTitle || 'Map';
+        f.src = btn.dataset.mapLoad;
+        f.referrerPolicy = 'no-referrer-when-downgrade';
+        f.setAttribute('tabindex', '0');
+        box.replaceChildren(f);
+        box.classList.add('is-loaded');
+        f.focus();
+      });
+    });
+  }
+
   /* ---- switcher UI ---- */
   function build() {
-    if (params.get('switcher') === 'off') return;
+    if (!SWITCHER) return;
     root.classList.add('has-switcher');
     switcher = document.createElement('div');
     switcher.className = 'ss';
@@ -386,7 +430,7 @@
     updateSummary();
   }
 
-  document.addEventListener('keydown', function (e) {
+  if (SWITCHER) document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
     if (e.key === '[') step(-1); else if (e.key === ']') step(1);
   });
@@ -399,6 +443,8 @@
     commitHero(currentHero);
     rails();
     reels();
+    lightCards();
+    mapOnClick();
   });
 
   var raf, lastW = innerWidth;

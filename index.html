@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="swiss" data-palette="olive" data-hero="cinema">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,9 +8,11 @@
 <meta name="theme-color" content="#F3F6F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@200;300;400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500&display=swap">
+<link rel="icon" href="assets/web/favicon.svg" type="image/svg+xml">
 
-<!-- Order matters: base first, then one file per design, hero variants, switcher last. -->
+<!-- Order matters: base first, then one file per design, hero variants, switcher last.
+     The switcher is off for visitors; add ?switcher=on to the URL to review styles with the client. -->
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/theme-swiss.css">
 <link rel="stylesheet" href="css/theme-alpine.css">
@@ -23,6 +25,7 @@
 <script src="js/app.js"></script>
 </head>
 <body>
+<a class="skip" href="#barbers">Skip to the barbers</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -62,7 +65,7 @@
     </div>
   </header>
 
-  <section class="hero" aria-label="Summit Barber Studio">
+  <section class="hero">
     <div class="hero-pin">
       <!-- Video layers. Each hero variant (css/hero.css) switches on the layers it needs.
            .hero-frame fills the hero for full-bleed variants and becomes the picture frame in Editorial. -->
@@ -86,7 +89,7 @@
         <!-- Wordmark variants: each design shows the one it wants (see base.css). -->
         <svg class="wm wm-svg" viewBox="0 0 1000 214" aria-hidden="true">
           <text x="0" y="150" font-size="196" font-weight="300" textLength="1000" lengthAdjust="spacing">SUMMIT</text>
-          <text x="4" y="208" font-size="34" font-weight="400" textLength="994" lengthAdjust="spacing">BARBER STUDIO</text>
+          <text class="wm-sub" x="500" y="208" font-size="40" font-weight="500" text-anchor="middle" letter-spacing="16">BARBER STUDIO</text>
         </svg>
         <div class="wm wm-text" aria-hidden="true">
           <span class="word"><span style="--i:0">S</span><span style="--i:1">U</span><span style="--i:2">M</span><span style="--i:3">M</span><span style="--i:4">I</span><span style="--i:5">T</span></span>
@@ -114,7 +117,7 @@
             <span class="medal" aria-hidden="true"><img class="m-bw" src="assets/web/kr-round-bw.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><img class="m-col" src="assets/web/kr-round.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></span>
           </figure>
           <div class="who"><h3 class="name">Kieran Rose</h3><a class="handle" href="https://instagram.com/blackcatbarber" target="_blank" rel="noopener">@blackcatbarber</a></div>
-          <a class="book" href="https://www.fresha.com/p/kieran-rose-2718481" target="_blank" rel="noopener"><span>Book Kieran</span><span class="arr" aria-hidden="true">→</span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
+          <a class="book" href="https://www.fresha.com/p/kieran-rose-2718481" target="_blank" rel="noopener"><span>Book Kieran</span><span class="book-via" aria-hidden="true">Fresha <span class="arr">↗</span></span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
         </li>
         <li class="barber">
           <figure class="pic">
@@ -122,7 +125,7 @@
             <span class="medal" aria-hidden="true"><img class="m-bw" src="assets/web/bm-round-bw.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><img class="m-col" src="assets/web/bm-round.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></span>
           </figure>
           <div class="who"><h3 class="name">Breandan McGhee</h3><a class="handle" href="https://instagram.com/canadianclipperkid" target="_blank" rel="noopener">@canadianclipperkid</a></div>
-          <a class="book" href="https://www.fresha.com/p/canadian-clipper-kid-3531518" target="_blank" rel="noopener"><span>Book Breandan</span><span class="arr" aria-hidden="true">→</span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
+          <a class="book" href="https://www.fresha.com/p/canadian-clipper-kid-3531518" target="_blank" rel="noopener"><span>Book Breandan</span><span class="book-via" aria-hidden="true">Fresha <span class="arr">↗</span></span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
         </li>
         <li class="barber">
           <figure class="pic">
@@ -130,7 +133,7 @@
             <span class="medal" aria-hidden="true"><img class="m-bw" src="assets/web/bc-round-bw.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><img class="m-col" src="assets/web/bc-round.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></span>
           </figure>
           <div class="who"><h3 class="name">Ben Campbell</h3><a class="handle" href="https://instagram.com/bwcampbell97" target="_blank" rel="noopener">@bwcampbell97</a></div>
-          <a class="book" href="https://www.fresha.com/p/ben-campbell-3229369" target="_blank" rel="noopener"><span>Book Ben</span><span class="arr" aria-hidden="true">→</span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
+          <a class="book" href="https://www.fresha.com/p/ben-campbell-3229369" target="_blank" rel="noopener"><span>Book Ben</span><span class="book-via" aria-hidden="true">Fresha <span class="arr">↗</span></span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
         </li>
         <li class="barber">
           <figure class="pic">
@@ -138,7 +141,7 @@
             <span class="medal" aria-hidden="true"><img class="m-bw" src="assets/web/dr-round-bw.webp" width="560" height="560" alt="" loading="lazy" decoding="async"><img class="m-col" src="assets/web/dr-round.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></span>
           </figure>
           <div class="who"><h3 class="name">David Reed</h3><a class="handle" href="https://instagram.com/barber.farmer" target="_blank" rel="noopener">@barber.farmer</a></div>
-          <a class="book" href="https://www.fresha.com/p/david-reed-5806012" target="_blank" rel="noopener"><span>Book David</span><span class="arr" aria-hidden="true">→</span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
+          <a class="book" href="https://www.fresha.com/p/david-reed-5806012" target="_blank" rel="noopener"><span>Book David</span><span class="book-via" aria-hidden="true">Fresha <span class="arr">↗</span></span><span class="sr-only"> on Fresha, opens in a new tab</span></a>
         </li>
       </ul>
     </div>
@@ -148,9 +151,9 @@
     <div class="wrap">
       <div class="section-head"><h2 id="work-title" data-copy="work-title">Work</h2></div>
       <ul class="reels" data-rail>
-        <li class="reel"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-1.jpg" data-src="assets/web/reel-1.mp4" aria-label="Short clip of a cut in progress at Summit"></video></li>
-        <li class="reel"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-2.jpg" data-src="assets/web/reel-2.mp4" aria-label="Short clip of a beard trim at Summit"></video></li>
-        <li class="reel"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-3.jpg" data-src="assets/web/reel-3.mp4" aria-label="Short clip of a fade being cut at Summit"></video></li>
+        <li class="reel"><div class="reel-frame"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-1.jpg" data-src="assets/web/reel-1.mp4" aria-label="Short clip of a cut in progress at Summit"></video><button class="reel-toggle" type="button" aria-label="Pause clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6h3v12H8zM13 6h3v12h-3z"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button></div></li>
+        <li class="reel"><div class="reel-frame"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-2.jpg" data-src="assets/web/reel-2.mp4" aria-label="Short clip of a beard trim at Summit"></video><button class="reel-toggle" type="button" aria-label="Pause clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6h3v12H8zM13 6h3v12h-3z"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button></div></li>
+        <li class="reel"><div class="reel-frame"><video class="reel-video" muted playsinline loop preload="none" disablepictureinpicture poster="assets/web/reel-3.jpg" data-src="assets/web/reel-3.mp4" aria-label="Short clip of a fade being cut at Summit"></video><button class="reel-toggle" type="button" aria-label="Pause clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6h3v12H8zM13 6h3v12h-3z"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button></div></li>
       </ul>
       <div class="rail-meta" aria-hidden="true"><span class="rail-count">01 / 03</span><span class="rail-bar"><i></i></span></div>
     </div>
@@ -178,7 +181,12 @@
           </a>
         </div>
         <div class="map">
-          <iframe title="Map showing Summit Barber Studio at 7 Cross Street, Newcastle upon Tyne" src="https://www.google.com/maps?q=7+Cross+Street,+Newcastle+upon+Tyne+NE1+4XE&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <!-- Google Maps loads only on request, so it sets no cookies until the visitor asks for it (js/app.js mapOnClick). -->
+          <button class="map-load" type="button" data-map-load="https://www.google.com/maps?q=7+Cross+Street,+Newcastle+upon+Tyne+NE1+4XE&amp;z=16&amp;output=embed" data-map-title="Map showing Summit Barber Studio at 7 Cross Street, Newcastle upon Tyne">
+            <svg class="mark" viewBox="0 0 100 62" aria-hidden="true"><use href="#m"/></svg>
+            <span class="map-load-label">Show the map</span>
+            <span class="map-load-note">Loads Google Maps</span>
+          </button>
         </div>
       </div>
     </div>
@@ -186,7 +194,11 @@
 </main>
 
 <footer class="foot">
-  <!-- <div class="wrap foot-inner"><span>Summit Barber Studio</span><span>Newcastle upon Tyne</span></div> -->
+  <div class="wrap foot-inner">
+    <a class="foot-brand" href="#top"><svg class="mark" viewBox="0 0 100 62" aria-hidden="true"><use href="#m"/></svg><span>Summit Barber Studio</span></a>
+    <span class="foot-addr">7 Cross Street, Newcastle upon Tyne NE1 4XE</span>
+    <span class="foot-links"><a href="https://instagram.com/summit.barberstudio" target="_blank" rel="noopener">Instagram</a><a href="#barbers">Book a barber</a></span>
+  </div>
 </footer>
 
 </body>

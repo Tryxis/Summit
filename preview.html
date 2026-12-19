@@ -80,7 +80,7 @@
   function render() {
     segs();
     document.body.dataset.device = state.device;
-    document.getElementById('back').href = 'index.html?style=' + state.style + '&palette=' + state.palette;
+    document.getElementById('back').href = 'index.html?style=' + state.style + '&palette=' + state.palette + '&switcher=on';
     try { history.replaceState(null, '', '?style=' + state.style + '&palette=' + state.palette + '&device=' + state.device); } catch (e) {}
     grid.innerHTML = '';
     SUMMIT_HEROES.forEach(function (h) {

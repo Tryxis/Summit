@@ -33,12 +33,12 @@ window.SUMMIT_THEMES = [
   {
     id: 'swiss', label: 'Swiss', color: '#F3F6F4',
     palettes: [
+      { id: 'olive', label: 'Olive', color: 'linear-gradient(135deg, #F3F6F4 50%, #7D8D39 50%)', themeColor: '#F3F6F4' },
       { id: 'ember', label: 'Ember', color: 'linear-gradient(135deg, #F3F6F4 50%, #FF5A22 50%)', themeColor: '#F3F6F4' },
       { id: 'moss', label: 'Moss', color: 'linear-gradient(135deg, #F3F6F4 50%, #5B6E2C 50%)', themeColor: '#F3F6F4' },
-      { id: 'olive', label: 'Olive', color: 'linear-gradient(135deg, #F3F6F4 50%, #7D8D39 50%)', themeColor: '#F3F6F4' },
       { id: 'ink', label: 'Ink', color: 'linear-gradient(135deg, #0E100E 50%, #FF5A22 50%)', themeColor: '#0E100E' }
     ],
-    copy: { street: '7 Cross St', city: 'Newcastle', directions: 'Directions', 'cta-find': 'Visit' }
+    copy: { directions: 'Directions' }
   },
   {
     id: 'alpine', label: 'Alpine', color: '#0E100E',
@@ -50,7 +50,7 @@ window.SUMMIT_THEMES = [
     ],
     copy: {
       'barbers-title': 'The barbers', 'work-title': 'In the chair',
-      instagram: '@summit.barberstudio', 'cta-book': 'Book a chair'
+      instagram: '@summit.barberstudio'
     }
   }
 ];

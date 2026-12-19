@@ -13,7 +13,7 @@
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--logo);font-size:12px;letter-spacing:.32em;text-transform:uppercase}
   .brand .mark{width:22px}
   .nav{gap:20px}
-  .navl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+  .navl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .2s}
   .navl:hover{color:var(--accent)}
   .mini-book{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;border-radius:2px}
 
@@ -40,20 +40,22 @@
   .medal{display:block;position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--disc)}
   .medal img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
   .m-col{opacity:0}
-  .barber:hover .m-col,.barber:focus-within .m-col{opacity:1}
-  .barber:hover .medal img,.barber:focus-within .medal img{transform:scale(1.04)}
+  .barber:hover .m-col,.barber:focus-within .m-col,.barber.is-lit .m-col{opacity:1}
+  .barber:hover .medal img,.barber:focus-within .medal img,.barber.is-lit .medal img{transform:scale(1.04)}
   .barber:hover .pic::before{inset:-13px;border-color:rgba(var(--accent-rgb),.7)}
   .barber:hover .pic::after{transform:rotate(90deg)}
   .who{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
   .name{font-variation-settings:"wdth" 112;font-weight:500;font-size:21px;line-height:1.2}
   .handle{font-family:var(--mono);font-size:12px;color:var(--muted);transition:color .2s}
   .handle:hover{color:var(--accent)}
-  .book{display:inline-flex;justify-content:center;align-items:center;width:100%;max-width:236px;min-height:46px;margin-top:18px;border:1px solid var(--accent);border-radius:2px;color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s}
-  .book:hover{background:var(--accent);color:var(--accent-ink)}
+  /* The booking button is the strongest thing on the card: filled with the accent, like the hero button. */
+  .book{display:inline-flex;justify-content:center;align-items:center;gap:12px;width:100%;max-width:236px;min-height:46px;margin-top:18px;border:1px solid var(--accent);border-radius:2px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+  .book:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   .book .arr{display:none}
+  .book-via{opacity:1;font-size:.9em}
 
   .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:32px}
-  .reel-video{border-radius:2px;outline:1px solid var(--line);outline-offset:6px}
+  .reel-frame{border-radius:2px;outline:1px solid var(--line);outline-offset:6px}
   .rail-meta{font-family:var(--mono);font-weight:400;color:var(--muted)}
 
   .visit{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:32px}
@@ -65,6 +67,8 @@
   .vlink:last-child{border-bottom:1px solid var(--line)}
   .vlink:hover{color:var(--accent)}
   .k{display:none}
+  .map-load-label{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em}
+  .map-load-note{font-family:var(--mono);font-size:12px}
   .v{display:flex;justify-content:space-between;width:100%;font-weight:400}
   .map{grid-column:1/-1;aspect-ratio:21/8;border:1px solid var(--line);border-radius:2px}
   .map iframe{height:100%;filter:var(--map-filter)}
@@ -82,16 +86,14 @@
     .pic::before{inset:-6px}
     .pic::after{inset:-12px}
     .name{font-size:17px}
-    .handle{font-size:11px}
-    .book{min-height:44px;margin-top:14px;font-size:10px;letter-spacing:.12em}
+    .handle{font-size:12px;overflow-wrap:anywhere}
+    .book{min-height:44px;margin-top:14px;padding:0 8px;font-size:12px;letter-spacing:.06em}
     .reels{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:32px var(--gutter) 8px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
     .reels::-webkit-scrollbar{display:none}
     .reel{flex:0 0 74%;scroll-snap-align:start}
     .reels+.rail-meta{display:flex}
+    .book-via{display:none}
     .map{aspect-ratio:4/3}
-  }
-  @media (max-width:420px){
-    .handle{font-size:10px;letter-spacing:-.01em}
   }
 }
 

@@ -22,8 +22,6 @@
   function paletteFor(t, requested) {
     return findPalette(t, requested) || findPalette(t, store(paletteKey(t))) || (t.palettes || [])[0] || null;
   }
-  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
-  function smooth(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   function updateThemeColor() {
@@ -195,12 +193,11 @@
 
   /* ---- hero film and the per-variant builders ---- */
   var Hero = (function () {
-    var section, pin, media, video, toggle, knock, geo, cv, inner, timecodes, ctx;
-    var visible = true, userPaused = false, userPlay = false, loaded = false, scrollRaf = 0, animRaf = 0, knockFocus = null;
+    var section, media, video, toggle, geo, cv;
+    var visible = true, userPaused = false, userPlay = false, loaded = false, animRaf = 0;
     var saveData = !!(navigator.connection && navigator.connection.saveData);
 
-    function hid() { return currentHero ? currentHero.id : 'classic'; }
-    function usesVideo() { return hid() !== 'classic'; }
+    function hid() { return currentHero ? currentHero.id : ''; }
     function autoplayAllowed() { return userPlay || !(reduce.matches || saveData); }
 
     function load() {
@@ -210,57 +207,11 @@
     }
     function sync() {
       if (!video) return;
-      var run = usesVideo() && visible && !userPaused && autoplayAllowed() && !document.hidden;
+      var run = visible && !userPaused && autoplayAllowed() && !document.hidden;
       root.classList.toggle('is-paused', !run);
       toggle.setAttribute('aria-label', run ? 'Pause background video' : 'Play background video');
       if (run) { load(); var p = video.play(); if (p && p.catch) p.catch(function () { root.classList.add('is-paused'); }); }
       else if (!video.paused) video.pause();
-    }
-
-    /* KNOCKOUT: wordmark cut out of a page-coloured sheet; scroll zooms through the stem of the I. */
-    function buildKnock() {
-      if (hid() !== 'knockout' || !knock) return;
-      var w = pin.clientWidth, h = pin.clientHeight;
-      if (!w || !h) return;
-      var portrait = w / h < 0.9, lines = ['SUMMIT']; /* always one line; phones run it nearly edge to edge */
-      ctx = ctx || document.createElement('canvas').getContext('2d');
-      ctx.font = '800 100px Montserrat';
-      var widths = lines.map(function (l) { return ctx.measureText(l).width; });
-      var maxw = Math.max.apply(null, widths);
-      var fs = Math.min(100 * w * (portrait ? 0.94 : 0.88) / maxw, h * 0.5 / (lines.length * 0.9));
-      var cap = 0.7 * fs, gap = fs * 0.9, blockH = cap + (lines.length - 1) * gap, top = (h - blockH) / 2 - h * 0.02;
-      var texts = '', base = [];
-      lines.forEach(function (l, i) {
-        var y = top + cap + i * gap; base.push(y);
-        texts += '<text x="' + (w / 2) + '" y="' + y.toFixed(1) + '" font-size="' + fs.toFixed(1) + '" text-anchor="middle">' + l + '</text>';
-      });
-      var li = lines.length - 1, line = lines[li], at = line.indexOf('I'), k = fs / 100;
-      knockFocus = {
-        x: w / 2 - widths[li] * k / 2 + ctx.measureText(line.slice(0, at)).width * k + ctx.measureText('I').width * k / 2,
-        y: base[li] - cap / 2
-      };
-      knock.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      knock.innerHTML = '<defs><mask id="knock-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '">' +
-        '<rect width="' + w + '" height="' + h + '" fill="#fff"/><g class="k-zoom"><g class="k-in">' + texts + '</g></g></mask></defs>' +
-        '<rect class="knock-fill" width="' + w + '" height="' + h + '" mask="url(#knock-mask)"/>' +
-        texts.split('<text').slice(-1).map(function (t) { return '<text class="k-measure" visibility="hidden"' + t; })[0];
-      /* Aim the zoom at the I as the browser actually set it, so the fly-through lands inside the stem. */
-      try {
-        var ext = knock.querySelector('.k-measure').getExtentOfChar(at);
-        if (ext && ext.width) knockFocus.x = ext.x + ext.width / 2;
-      } catch (e) {}
-      knockScroll();
-    }
-    function knockScroll() {
-      if (hid() !== 'knockout' || !knockFocus) return;
-      var span = section.offsetHeight - innerHeight;
-      var p = span > 0 ? clamp(-section.getBoundingClientRect().top / span, 0, 1) : 0;
-      var s = 1 + Math.pow(p, 2.4) * 70, f = knockFocus;
-      var z = knock.querySelector('.k-zoom'), fill = knock.querySelector('.knock-fill');
-      if (z) z.setAttribute('transform', 'translate(' + f.x + ' ' + f.y + ') scale(' + s.toFixed(3) + ') translate(' + (-f.x) + ' ' + (-f.y) + ')');
-      if (fill) fill.style.opacity = 1 - smooth(0.6, 0.92, p);
-      inner.style.opacity = 1 - smooth(0.02, 0.2, p);
-      inner.style.transform = 'translateY(' + (-p * 60).toFixed(1) + 'px)';
     }
 
     /* GEOMETRY: a line drawing laid over the film, built in real pixels so strokes stay hairline. */
@@ -310,42 +261,25 @@
       })(0);
     }
 
-    function onScroll() {
-      cancelAnimationFrame(scrollRaf);
-      scrollRaf = requestAnimationFrame(knockScroll);
-    }
-
     function refresh(heroChanged) {
       if (!section) return;
-      if (heroChanged) {
-        inner.style.opacity = ''; inner.style.transform = '';
-        if (hid() !== 'knockout') knock.innerHTML = '';
-        if (hid() !== 'geometry') geo.innerHTML = '';
-      }
-      buildKnock(); buildGeo(); animateContours(); sync();
+      if (heroChanged && hid() !== 'geometry') geo.innerHTML = '';
+      buildGeo(); animateContours(); sync();
     }
 
     function init() {
       section = document.querySelector('.hero');
       if (!section) return;
-      pin = section.querySelector('.hero-pin');
       media = section.querySelector('.hero-media');
       video = section.querySelector('.hero-video');
       toggle = section.querySelector('[data-hero-toggle]');
-      knock = section.querySelector('.hero-knock');
       geo = section.querySelector('.hero-geo');
       cv = section.querySelector('.hero-contours');
-      inner = section.querySelector('.hero-inner');
-      timecodes = section.querySelectorAll('[data-timecode]');
 
       toggle.addEventListener('click', function () {
         if (root.classList.contains('is-paused')) { userPaused = false; userPlay = true; }
         else userPaused = true;
         sync();
-      });
-      video.addEventListener('timeupdate', function () {
-        var t = Math.floor(video.currentTime), txt = pad(Math.floor(t / 60)) + ':' + pad(t % 60);
-        timecodes.forEach(function (el) { el.textContent = txt; });
       });
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
@@ -357,12 +291,10 @@
         }, { rootMargin: '-64px 0px 0px 0px' }).observe(section);
       }
       document.addEventListener('visibilitychange', function () { sync(); animateContours(); });
-      addEventListener('scroll', onScroll, { passive: true });
-      if (document.fonts && document.fonts.load) document.fonts.load('800 100px Montserrat').then(function () { buildKnock(); }, function () {});
       refresh(true);
     }
 
-    return { init: init, refresh: refresh, rebuild: function () { buildKnock(); buildGeo(); animateContours(); } };
+    return { init: init, refresh: refresh, rebuild: function () { buildGeo(); animateContours(); } };
   })();
 
   /* ---- swipe rails: counter + progress bar under each list that scrolls sideways ---- */

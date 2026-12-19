@@ -20,20 +20,16 @@
   .wm-svg{display:block;width:100%;height:auto}
   .wm-svg text{fill:currentColor;font-family:var(--logo)}
 
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+  .section-head{margin-bottom:18px}
   .section-head h2{font-weight:900;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(48px,5vw,64px);line-height:.88}
-  .aside{display:block;max-width:20ch;text-align:right;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-  /* Barber cards: the same poster crop, frame and rhythm for everyone. */
+  /* Barber cards: the same poster crop, frame and rhythm for everyone. Four across; two by two once four no longer fit. */
   .barbers,.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .reels{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .barber,.reel{display:flex;flex-direction:column;min-width:0;border-top:2px solid var(--fg);padding:14px 12px 24px}
+  .barber,.reel{display:flex;flex-direction:column;min-width:0;border-top:2px solid var(--fg);padding:16px 12px 24px}
   .barber:first-child,.reel:first-child{padding-left:0}
   .barber:last-child,.reel:last-child{padding-right:0}
   .barber+.barber,.reel+.reel{border-left:1px solid var(--fg)}
-  .idx{display:flex;justify-content:space-between;order:-1;margin-bottom:12px;font-size:11px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
-  .idx span:first-child{display:inline-flex;align-items:center;gap:8px}
-  .idx span:first-child::before{content:"";width:8px;height:8px;background:var(--accent)}
   .pic{overflow:hidden;aspect-ratio:952/1190;background:#fff;margin-bottom:16px}
   .poster{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
   .barber:hover .poster{transform:scale(1.035)}
@@ -62,27 +58,30 @@
   .foot{padding-top:clamp(56px,8vw,96px)}
   .foot-inner{display:flex;justify-content:space-between;gap:12px;border-top:2px solid var(--fg);padding-block:14px 24px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 
-  @media (max-width:1024px) and (min-width:761px){
+  @media (max-width:1024px){
     .barbers{grid-template-columns:repeat(2,minmax(0,1fr))}
     .barber:nth-child(odd){padding-left:0;border-left:0}
     .barber:nth-child(even){padding-right:0}
   }
   @media (max-width:860px){.visit{grid-template-columns:1fr}}
 
-  /* Phones: posters become a swipe rail with a counter, so each portrait gets most of the screen. */
+  /* Phones: barbers stay two by two with tighter type; clips become a swipe rail with a counter. */
   @media (max-width:760px){
     .section-head h2{font-size:clamp(52px,15vw,64px)}
-    .barbers,.reels{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
-    .barbers::-webkit-scrollbar,.reels::-webkit-scrollbar{display:none}
-    .barber,.reel,.barber:first-child,.barber:last-child,.reel:first-child,.reel:last-child{flex:0 0 82%;scroll-snap-align:start;padding:12px 0 0;border-left:0}
-    .reel{flex-basis:74%}
-    .barber+.barber,.reel+.reel{border-left:0}
+    .barber{padding:12px 8px 20px}
+    .pic{margin-bottom:12px}
+    .name{font-size:15px}
+    .handle{font-size:11px;overflow-wrap:anywhere}
+    .book{margin-top:12px;min-height:44px;padding:0 10px;font-size:10px;letter-spacing:.04em}
+    .reels{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
+    .reels::-webkit-scrollbar{display:none}
+    .reel,.reel:first-child,.reel:last-child{flex:0 0 74%;scroll-snap-align:start;padding:12px 0 0;border-left:0}
+    .reel+.reel{border-left:0}
     .rail-meta{display:flex}
     .map{aspect-ratio:4/3}
   }
   @media (max-width:640px){
     .bar-inner{grid-template-columns:1fr auto auto;gap:24px}
-    .aside{max-width:14ch}
   }
 }
 

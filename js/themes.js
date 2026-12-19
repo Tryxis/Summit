@@ -23,8 +23,8 @@
 
   Markup hooks a design can style: .stage .bar .bar-inner .nav .navl .brand .hero .hero-inner .hero-mark
   .wm-svg (full-width SVG wordmark, hidden by default) .wm-text (HTML wordmark: .word .sub .coord, hidden by default)
-  .contours (canvas, hidden by default) .section .section-head .aside (hidden by default)
-  .barbers .barber .pic .poster (4:5 poster) .medal (round portrait, hidden by default) .idx (hidden by default)
+  .contours (canvas, hidden by default) .section .section-head
+  .barbers .barber .pic .poster (4:5 poster) .medal (round portrait, hidden by default)
   .who .name .handle .book .arr .reels .reel .rail-meta (hidden by default)
   .visit .addr .street .city .postcode .visit-links .vlink .k (small label) .v (main label) .map .foot .foot-inner
   .minibar .mini-book .cta .cta-primary .cta-ghost
@@ -49,17 +49,14 @@ window.SUMMIT_THEMES = [
       { id: 'snow', label: 'Snow', color: 'linear-gradient(135deg, #F3F6F4 50%, #5B6E2C 50%)', themeColor: '#F3F6F4' }
     ],
     copy: {
-      'barbers-title': 'The barbers', 'visit-title': 'Base camp', 'work-title': 'In the chair',
-      instagram: '@summit.barberstudio', 'cta-book': 'Book a chair', 'cta-find': 'Base camp'
+      'barbers-title': 'The barbers', 'work-title': 'In the chair',
+      instagram: '@summit.barberstudio', 'cta-book': 'Book a chair'
     }
   }
 ];
 
 window.SUMMIT_HEROES = [
   { id: 'cinema', label: 'Cinema' },
-  { id: 'knockout', label: 'Knockout' },
   { id: 'geometry', label: 'Geometry' },
-  { id: 'editorial', label: 'Editorial' },
-  { id: 'duotone', label: 'Duotone' },
-  { id: 'classic', label: 'Classic' }
+  { id: 'editorial', label: 'Editorial' }
 ];
